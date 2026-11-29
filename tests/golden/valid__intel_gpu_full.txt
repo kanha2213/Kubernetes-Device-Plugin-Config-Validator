@@ -1,0 +1,2 @@
+fixtures/valid/intel_gpu_full.yaml
+  ✓ PASSED  28 rules evaluated · no problems found
