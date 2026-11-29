@@ -1,0 +1,7 @@
+apiVersion: deviceplugin.intel.com/v2
+kind: FpgaDevicePlugin
+metadata:
+  name: bad-values
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  preferredAllocationPolicy: fastest
