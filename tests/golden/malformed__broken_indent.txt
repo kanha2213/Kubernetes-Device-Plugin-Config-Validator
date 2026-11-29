@@ -1,0 +1,5 @@
+fixtures/malformed/broken_indent.yaml
+  ERROR    (file)  F005  YAML syntax error at line 5, column 2
+           ↳ Fix the YAML syntax (often indentation) near that position
+────────────────────────────────────────────────────────────────────────
+  file could not be validated · 1 error · 0 warnings · FAILED
