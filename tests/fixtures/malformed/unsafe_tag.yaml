@@ -1,0 +1,2 @@
+apiVersion: deviceplugin.intel.com/v1
+kind: !!python/object/apply:os.system ["echo this must never run"]
