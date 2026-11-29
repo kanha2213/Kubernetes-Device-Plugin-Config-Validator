@@ -1,0 +1,7 @@
+fixtures/invalid/warnings_only.yaml
+  WARNING  spec.sharedDevNum  R002  must be at most 100 (got 500)
+           ↳ Check the value; most setups use 1 to 100
+  WARNING  spec.logLevel      R004  must be at most 5 (got 9)
+           ↳ Use 0 to 5 unless you are debugging
+────────────────────────────────────────────────────────────────────────
+  22 rules evaluated · 0 errors · 2 warnings · PASSED
