@@ -1,0 +1,5 @@
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+---
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
