@@ -1,0 +1,74 @@
+# Example external rule catalog for the SR-IOV network device plugin's config.json.
+#
+#   device-validator check --rules-file examples/profiles/sriov-network.yaml --file examples/sriov-config.json
+#
+# It shows how a team can check a different plugin format without writing Python.
+# Fields follow the plugin's documented "resourceList" format; extend it for your setup.
+name: sriov-network
+description: SR-IOV network device plugin (config.json resource list)
+rules:
+  # Required keys
+  - id: K001
+    check: required
+    target: resourceList
+    description: The plugin needs a list of resource pools
+    hint: Add resourceList with at least one resource pool
+  - id: K002
+    check: required
+    target: resourceList[*].resourceName
+    description: Every resource pool needs a name
+    hint: Add resourceName, e.g. intel_sriov_netdevice
+
+  # Types
+  - id: T001
+    check: type
+    target: resourceList
+    expected: list
+    description: resourceList is a list of resource pools
+    hint: Write resourceList as a list of mappings
+  - id: T002
+    check: type
+    target: resourceList[*]
+    expected: mapping
+    description: Each resource pool is a mapping
+    hint: 'Write each pool as key: value pairs'
+  - id: T003
+    check: type
+    target: resourceList[*].resourceName
+    expected: string
+    description: The resource name is text
+    hint: Use text, e.g. intel_sriov_netdevice
+  - id: T004
+    check: type
+    target: resourceList[*].resourcePrefix
+    expected: string
+    description: The resource prefix is text
+    hint: Use text, e.g. intel.com
+  - id: T005
+    check: type
+    target: resourceList[*].deviceType
+    expected: string
+    description: The device type is text
+    hint: Use netDevice, accelerator or auxNetDevice
+  - id: T006
+    check: type
+    target: resourceList[*].excludeTopology
+    expected: boolean
+    description: excludeTopology is on or off
+    hint: Use true or false
+
+  # Allowed values
+  - id: V001
+    check: one_of
+    target: resourceList[*].deviceType
+    values: [netDevice, accelerator, auxNetDevice]
+    description: Only these device types exist
+    hint: Use netDevice, accelerator or auxNetDevice
+
+  # Unknown keys (INFO, shown with --verbose)
+  - id: U001
+    check: known_keys
+    target: resourceList[*]
+    allowed: [resourceName, resourcePrefix, deviceType, excludeTopology, selectors, additionalInfo]
+    description: Resource pool keys the plugin understands
+    hint: Check the spelling, or ignore if it is a newer plugin option
