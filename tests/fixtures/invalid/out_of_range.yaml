@@ -1,0 +1,8 @@
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: out-of-range
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  sharedDevNum: 0
+  logLevel: -1
