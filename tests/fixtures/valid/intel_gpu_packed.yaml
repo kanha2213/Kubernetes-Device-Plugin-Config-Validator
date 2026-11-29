@@ -1,0 +1,18 @@
+# Every documented spec field, with the packed allocation policy.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: gpu-packed
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  initImage: intel/intel-gpu-initcontainer:0.30.0
+  sharedDevNum: 4
+  logLevel: 2
+  enableMonitoring: false
+  resourceManager: false
+  preferredAllocationPolicy: packed
+  nodeSelector:
+    intel.feature.node.kubernetes.io/gpu: "true"
+  tolerations:
+    - operator: Exists
+      effect: NoSchedule
