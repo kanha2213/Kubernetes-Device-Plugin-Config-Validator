@@ -1,0 +1,13 @@
+{
+  "resourceList": [
+    {
+      "resourceName": "intel_sriov_netdevice",
+      "selectors": {"vendors": ["8086"], "devices": ["154c", "10ed"], "drivers": ["iavf", "ixgbevf"]}
+    },
+    {
+      "resourceName": "intel_fpga",
+      "deviceType": "accelerator",
+      "selectors": {"vendors": ["8086"], "devices": ["0d90"]}
+    }
+  ]
+}
