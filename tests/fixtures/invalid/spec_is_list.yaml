@@ -1,0 +1,7 @@
+# spec must be a mapping; a list cannot hold named settings.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: spec-is-list
+spec:
+  - image: intel/intel-gpu-plugin:0.30.0
