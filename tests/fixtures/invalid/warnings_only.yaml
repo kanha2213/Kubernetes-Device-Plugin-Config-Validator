@@ -1,0 +1,9 @@
+# Valid, but with settings that deserve a second look.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: warnings-only
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  sharedDevNum: 500
+  logLevel: 9
