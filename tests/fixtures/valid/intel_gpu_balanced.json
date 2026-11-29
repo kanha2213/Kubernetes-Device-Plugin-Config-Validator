@@ -1,0 +1,12 @@
+{
+  "apiVersion": "deviceplugin.intel.com/v1",
+  "kind": "GpuDevicePlugin",
+  "metadata": {"name": "gpu-balanced"},
+  "spec": {
+    "image": "intel/intel-gpu-plugin:0.30.0",
+    "sharedDevNum": 1,
+    "logLevel": 0,
+    "preferredAllocationPolicy": "balanced",
+    "nodeSelector": {"kubernetes.io/arch": "amd64"}
+  }
+}
