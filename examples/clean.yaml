@@ -1,0 +1,14 @@
+# A complete, valid Intel GPU device plugin resource.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: gpudeviceplugin-sample
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  sharedDevNum: 10
+  logLevel: 4
+  enableMonitoring: true
+  resourceManager: false
+  preferredAllocationPolicy: none
+  nodeSelector:
+    intel.feature.node.kubernetes.io/gpu: "true"
