@@ -1,0 +1,5 @@
+# YAML does not allow tabs for indentation.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+spec:
+	image: intel/intel-gpu-plugin:0.30.0
