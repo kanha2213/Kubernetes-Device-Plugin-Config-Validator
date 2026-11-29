@@ -1,0 +1,11 @@
+fixtures/invalid/wrong_types.yaml
+  ERROR    spec.sharedDevNum      T007  expected integer, got string (got 'ten')
+           ↳ Use a whole number, e.g. 10
+  ERROR    spec.logLevel          T008  expected integer, got boolean (got True)
+           ↳ Use a whole number from 0 to 5
+  ERROR    spec.enableMonitoring  T009  expected boolean, got string (got 'yes')
+           ↳ Use true or false
+  ERROR    spec.resourceManager   T010  expected boolean, got integer (got 1)
+           ↳ Use true or false
+────────────────────────────────────────────────────────────────────────
+  24 rules evaluated · 4 errors · 0 warnings · FAILED
