@@ -1,0 +1,5 @@
+# spec is missing entirely: one finding, no cascade for spec.image.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: no-spec
