@@ -1,0 +1,7 @@
+# YAML reads an unquoted number as an integer, but names must be text.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: 123
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
