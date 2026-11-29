@@ -1,0 +1,6 @@
+{
+  "resourceList": [
+    {"selectors": {"vendors": ["8086"]}},
+    {"resourceName": 42, "deviceType": "nic", "excludeTopology": "yes"}
+  ]
+}
