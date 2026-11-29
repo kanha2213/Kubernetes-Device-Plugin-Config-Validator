@@ -1,0 +1,9 @@
+fixtures/invalid/missing_keys.yaml
+  ERROR    kind           K002  required key is missing
+           ↳ Add kind: GpuDevicePlugin
+  ERROR    metadata.name  K004  required key is missing
+           ↳ Add metadata.name, e.g. gpudeviceplugin-sample
+  ERROR    spec.image     K006  required key is missing
+           ↳ Set spec.image, e.g. intel/intel-gpu-plugin:0.30.0
+────────────────────────────────────────────────────────────────────────
+  15 rules evaluated · 3 errors · 0 warnings · FAILED
