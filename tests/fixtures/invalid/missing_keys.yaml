@@ -1,0 +1,7 @@
+# kind, metadata.name and spec.image are missing.
+apiVersion: deviceplugin.intel.com/v1
+metadata:
+  labels:
+    team: platform
+spec:
+  sharedDevNum: 2
