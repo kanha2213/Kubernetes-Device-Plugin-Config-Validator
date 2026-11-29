@@ -1,0 +1,9 @@
+# YAML turns an unquoted true into a boolean, but label values must be text.
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: unquoted-label
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  nodeSelector:
+    intel.feature.node.kubernetes.io/gpu: true
