@@ -1,0 +1,6 @@
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+ sharedDevNum: 2
+    logLevel: 4
