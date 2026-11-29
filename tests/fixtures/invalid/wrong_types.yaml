@@ -1,0 +1,10 @@
+apiVersion: deviceplugin.intel.com/v1
+kind: GpuDevicePlugin
+metadata:
+  name: wrong-types
+spec:
+  image: intel/intel-gpu-plugin:0.30.0
+  sharedDevNum: "ten"
+  logLevel: true
+  enableMonitoring: "yes"
+  resourceManager: 1
