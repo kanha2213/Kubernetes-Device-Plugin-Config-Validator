@@ -30,7 +30,8 @@ def test_parse_pattern(text, path):
     assert parse_pattern(text) == path
 
 
-@pytest.mark.parametrize("bad", [".spec", "spec..x", "spec.[0]", "spec[x]", "spec name", "a]"])
+@pytest.mark.parametrize("bad", [".spec", "spec..x", "spec.[0]", "spec[x]", "spec name", "a]",
+                                 'a["b', "a[0", 'a["\\q"]', "a*"])
 def test_parse_pattern_rejects_bad_input(bad):
     with pytest.raises(ValueError):
         parse_pattern(bad)
@@ -56,3 +57,7 @@ def test_matches(pattern, path, expected):
 
 def test_index_never_matches_string_key():
     assert not matches((0,), ("0",))
+
+
+def test_wildcard_shows_as_star():
+    assert repr(WILDCARD) == "*"
