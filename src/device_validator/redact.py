@@ -1,65 +1,91 @@
-"""Decide what a finding is allowed to show for a value.
+"""Decide what a finding is allowed to show for a value, and hide secrets.
 
-The engine calls ``summarize`` when it creates a finding, so a secret is
-never stored in a finding and no reporter can ever print it.
+The engine calls summarize() at the moment it creates a finding. So a secret
+is never stored inside a finding, and no report can ever print it.
 """
 
-from __future__ import annotations
-
-import re
 from typing import Any
 
-from .models import Path
-
 REDACTED = "***REDACTED***"
-MAX_SHOWN = 60
+MAX_SHOWN = 60  # longer text is cut short
 
-SENSITIVE_WORDS = frozenset({
+# If any word of any key on the path is one of these, the value is hidden.
+SENSITIVE_WORDS = {
     "password", "passwd", "pwd", "secret", "token", "key", "apikey",
     "credential", "credentials", "cert", "certificate", "privatekey",
-})
+}
 
-# Splits "apiKey" -> ["api", "Key"], "API_KEY" -> ["API", "KEY"].
-_WORD = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+")
-
-_SECRET_VALUE = [
-    re.compile(r"-----BEGIN [A-Z ]+-----"),            # PEM keys and certificates
-    re.compile(r"^\s*Bearer\s+\S+", re.IGNORECASE),     # HTTP bearer tokens
-    re.compile(r"^[A-Za-z0-9+/_=-]{32,}$"),             # long base64 / hex blobs
-]
+# Characters used by long random tokens (base64 and hex).
+TOKEN_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/_=-")
 
 
 def key_words(key: str) -> list[str]:
-    return [w.lower() for w in _WORD.findall(key)]
+    """Split a key into lowercase words.
+
+    "apiKey" -> ["api", "key"]      a capital letter after a small one starts a new word
+    "API_KEY" -> ["api", "key"]     anything that is not a letter separates words
+    "SSLCert" -> ["ssl", "cert"]    the last capital before small letters starts a new word
+    """
+    words = []
+    current = ""
+    for char in key:
+        if not char.isalpha():
+            if current:
+                words.append(current)
+            current = ""
+        elif char.isupper() and current and current[-1].islower():
+            words.append(current)
+            current = char
+        elif char.islower() and len(current) > 1 and current.isupper():
+            words.append(current[:-1])
+            current = current[-1] + char
+        else:
+            current += char
+    if current:
+        words.append(current)
+    return [word.lower() for word in words]
 
 
-def is_sensitive_path(path: Path) -> bool:
+def is_sensitive_path(path: tuple) -> bool:
     """True if any key on the path names something secret.
 
-    Keys are compared word by word, so ``apiKey`` is sensitive but
-    ``keyboard`` and ``monkey`` are not.
+    Keys are compared word by word, so "apiKey" is sensitive, but "keyboard"
+    and "monkey" are not (they only contain the letters k-e-y).
     """
-    for segment in path:
-        if isinstance(segment, str) and SENSITIVE_WORDS.intersection(key_words(segment)):
-            return True
+    for part in path:
+        if isinstance(part, str):
+            for word in key_words(part):
+                if word in SENSITIVE_WORDS:
+                    return True
     return False
 
 
 def looks_secret(value: Any) -> bool:
-    return isinstance(value, str) and any(p.search(value) for p in _SECRET_VALUE)
+    """True if the value itself looks like a secret, whatever its key is called."""
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if "-----BEGIN " in text:                      # a private key or certificate (PEM)
+        return True
+    words = text.split()
+    if len(words) >= 2 and words[0].lower() == "bearer":   # an HTTP login token
+        return True
+    if len(text) >= 32 and all(char in TOKEN_CHARS for char in text):   # a long random token
+        return True
+    return False
 
 
-def summarize(path: Path, value: Any) -> str:
+def summarize(path: tuple, value: Any) -> str:
+    """The text a finding may show for this value."""
     if is_sensitive_path(path) or looks_secret(value):
         return REDACTED
-    # Never print container contents: they could hold secrets.
+    # Never print what is inside a mapping or list: it could hold secrets.
     if isinstance(value, dict):
-        n = len(value)
-        return f"mapping with {n} key{'' if n == 1 else 's'}"
+        return f"mapping with {len(value)} key{'' if len(value) == 1 else 's'}"
     if isinstance(value, list):
-        n = len(value)
-        return f"list of {n} item{'' if n == 1 else 's'}"
+        return f"list of {len(value)} item{'' if len(value) == 1 else 's'}"
     if isinstance(value, str) and len(value) > MAX_SHOWN:
         return repr(value[:MAX_SHOWN]) + "…"
-    # repr() escapes control characters, so values cannot mess up the terminal.
+    # repr() adds quotes to text and escapes control characters, so a value
+    # cannot change the terminal's colours.
     return repr(value)

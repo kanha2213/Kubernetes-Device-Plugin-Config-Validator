@@ -9,6 +9,8 @@ from device_validator.redact import REDACTED, is_sensitive_path, key_words, summ
     ("private_key", ["private", "key"]),
     ("registryPassword", ["registry", "password"]),
     ("keyboard", ["keyboard"]),
+    ("SSLCert", ["ssl", "cert"]),
+    ("tls-key2", ["tls", "key"]),
 ])
 def test_key_words(key, words):
     assert key_words(key) == words
