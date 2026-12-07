@@ -1,7 +1,5 @@
 """Human-readable terminal report."""
 
-from __future__ import annotations
-
 from ..models import Report, Rule, Severity
 
 RESET, BOLD, DIM = "\033[0m", "\033[1m", "\033[2m"

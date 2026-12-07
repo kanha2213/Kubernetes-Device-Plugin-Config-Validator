@@ -4,8 +4,6 @@ The loader never raises. Every problem becomes a ``Finding`` with an
 ``F0xx`` rule ID, so the caller can report it and move on.
 """
 
-from __future__ import annotations
-
 import json
 from dataclasses import dataclass
 from pathlib import Path as FilePath
@@ -17,9 +15,10 @@ from .models import Finding, Severity
 
 DEFAULT_MAX_BYTES = 1024 * 1024  # 1 MiB
 
-# CSafeLoader is the same safe parser written in C (libyaml) and much faster.
-# Both build only plain data (dict, list, str, int, ...) and never run code.
-SafeLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+# PyYAML's safe loader, the same one yaml.safe_load uses. CSafeLoader is that
+# safe loader written in C, which is about 10 times faster; if PyYAML was
+# installed without its C part, fall back to the pure-Python SafeLoader.
+SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 @dataclass
@@ -98,7 +97,9 @@ def load(path: str | FilePath, max_bytes: int = DEFAULT_MAX_BYTES) -> LoadResult
                           "Reduce the nesting depth of the document")
     else:
         try:
-            data = yaml.load(text, Loader=SafeLoader)
+            # The safe loader builds only plain data (dict, list, str, int, ...).
+            # It never creates Python objects or runs code from the file.
+            data = yaml.load(text, Loader=SAFE_LOADER)
         except yaml.MarkedYAMLError as exc:
             mark = exc.problem_mark or exc.context_mark
             where = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""

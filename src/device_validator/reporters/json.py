@@ -1,7 +1,5 @@
 """Machine-readable report for CI tools (``--format=json``)."""
 
-from __future__ import annotations
-
 import json
 
 from .. import __version__

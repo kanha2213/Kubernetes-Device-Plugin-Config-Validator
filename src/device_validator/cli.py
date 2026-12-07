@@ -6,8 +6,6 @@ Exit codes:
     2  a file could not be read or parsed, or the command was used wrongly
 """
 
-from __future__ import annotations
-
 import argparse
 import os
 import sys

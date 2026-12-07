@@ -79,7 +79,8 @@ rest of the project, so there are no circular imports.
 | Sorting | Findings sorted by (position, rule ID), O(f log f) |
 
 Complexity: traversal is O(n) for n nodes; rule evaluation is O(n × r) for r rules. The 500-line
-performance fixture (about 530 nodes × 28 rules) is validated in about 2 ms, excluding Python start-up.
+performance fixture (about 530 nodes × 28 rules) is loaded and validated in about 3 ms (the rule
+checks alone take about 1 ms) and under 1 MB of memory, excluding Python start-up.
 
 ## Testing
 

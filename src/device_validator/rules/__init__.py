@@ -1,13 +1,10 @@
 """Rule profiles: which rules apply to which kind of configuration file."""
 
-from __future__ import annotations
-
-from types import ModuleType
-
 from ..models import Rule
 from .profiles import intel_gpu
 
-_PROFILES: dict[str, ModuleType] = {intel_gpu.NAME: intel_gpu}
+# Profile name -> the module that holds its NAME, DESCRIPTION and RULES.
+_PROFILES = {intel_gpu.NAME: intel_gpu}
 
 DEFAULT_PROFILE = intel_gpu.NAME
 

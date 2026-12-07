@@ -4,8 +4,6 @@ The result is a ``NodeMap``: an ordered ``{path: value}`` dict with one entry
 for every node, containers and leaves alike, in document order.
 """
 
-from __future__ import annotations
-
 from typing import Any
 
 from .models import Path

@@ -4,18 +4,15 @@
 check takes one value and returns a problem message, or None if it is fine.
 """
 
-from __future__ import annotations
-
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 from ..loader import type_name
-from ..models import Check
 
 _TYPE_WORDS = {str: "string", int: "integer", float: "number", bool: "boolean",
                dict: "mapping", list: "list"}
 
 
-def is_type(*expected: type) -> Check:
+def is_type(*expected: type) -> Callable:
     names = " or ".join(_TYPE_WORDS.get(t, t.__name__) for t in expected)
 
     def check(value: Any) -> Optional[str]:
@@ -37,7 +34,7 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def in_range(low: Optional[float] = None, high: Optional[float] = None) -> Check:
+def in_range(low: Optional[float] = None, high: Optional[float] = None) -> Callable:
     if low is not None and high is not None:
         message = f"must be between {low} and {high}"
     elif low is not None:
@@ -57,7 +54,7 @@ def in_range(low: Optional[float] = None, high: Optional[float] = None) -> Check
     return check
 
 
-def one_of(*allowed: Any) -> Check:
+def one_of(*allowed: Any) -> Callable:
     message = "must be one of: " + ", ".join(str(a) for a in allowed)
 
     def check(value: Any) -> Optional[str]:

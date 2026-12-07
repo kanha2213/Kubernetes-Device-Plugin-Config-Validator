@@ -4,20 +4,13 @@ This module imports nothing from the rest of the project, so it can never
 take part in a circular import.
 """
 
-from __future__ import annotations
-
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Optional, Tuple, Union
+from typing import Callable, Optional
 
 # A field path is a tuple of mapping keys (str) and list indexes (int),
 # e.g. ("spec", "devices", 0, "memory", "limit").
-PathKey = Union[str, int]
-Path = Tuple[Any, ...]
-
-# A check receives one value and returns a problem message, or None if the
-# value is fine.
-Check = Callable[[Any], Optional[str]]
+Path = tuple
 
 
 class Severity(Enum):
@@ -35,7 +28,9 @@ class Rule:
     severity: Severity
     description: str      # what the rule protects against
     hint: str             # how to fix a violation
-    check: Optional[Check] = None
+    # For type/range/one_of rules: a function that takes one value and returns
+    # a problem message, or None if the value is fine.
+    check: Optional[Callable] = None
     allowed: frozenset = frozenset()   # only used by "known_keys" rules
 
 

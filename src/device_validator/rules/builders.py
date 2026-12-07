@@ -1,7 +1,5 @@
 """Small helpers so each catalog entry fits on one line."""
 
-from __future__ import annotations
-
 from typing import Any, Iterable, Optional
 
 from ..models import Rule, Severity
